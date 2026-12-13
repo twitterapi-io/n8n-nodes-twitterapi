@@ -1,0 +1,53 @@
+{
+  "name": "n8n-nodes-twitterapi",
+  "version": "1.1.0",
+  "description": "Official n8n Community & AI Agent Tool Node for TwitterAPI.io — Real-time X/Twitter advanced search, user profiles, timelines, followers, replies, and trends (<200ms avg latency, no X developer app required).",
+  "author": "TwitterAPI.io <support@twitterapi.io>",
+  "license": "MIT",
+  "homepage": "https://docs.twitterapi.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/twitterapi-io/n8n-nodes-twitterapi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/twitterapi-io/n8n-nodes-twitterapi/issues"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "twitter",
+    "x",
+    "twitter-api",
+    "twitterapi-io",
+    "ai-agent",
+    "social-listening"
+  ],
+  "main": "index.js",
+  "files": [
+    "dist",
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc && node -e \"const fs=require('node:fs');fs.mkdirSync('dist/nodes/TwitterApiIo',{recursive:true});fs.copyFileSync('src/nodes/TwitterApiIo/twitterapi.svg','dist/nodes/TwitterApiIo/twitterapi.svg')\"",
+    "test": "node --test test/node.test.mjs",
+    "prepack": "npm run build"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/TwitterApiIoApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/TwitterApiIo/TwitterApiIo.node.js"
+    ]
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}
